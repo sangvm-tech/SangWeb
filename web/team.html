@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thành viên &amp; giao việc · SANG LAB OS</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/hub.css">
+  <link rel="stylesheet" href="/team.css">
+  <script defer src="/collaboration.js"></script>
+<meta name="theme-color" content="#f2f2fe">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SANG LAB OS">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/mobile.css">
+<script src="/mobile.js"></script>
+</head>
+<body>
+  <main>
+    <header class="glass row">
+      <img src="/sang-lab-os.svg" width="158" alt="SANG LAB OS">
+      <nav id="scopes" aria-label="Không gian làm việc"></nav>
+      <div class="bar" id="user"></div>
+    </header>
+    <article id="board" aria-live="polite"><section class="box">Đang mở bảng giao việc…</section></article>
+  </main>
+  <dialog aria-labelledby="caption">
+    <div class="row"><h2 id="caption"></h2><button id="dismiss" type="button" aria-label="Đóng">×</button></div>
+    <div id="formArea"></div>
+    <output id="issue" role="alert"></output>
+  </dialog>
+  <output id="feedback" role="status" hidden></output>
+</body>
+</html>

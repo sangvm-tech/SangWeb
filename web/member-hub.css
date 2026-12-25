@@ -1,0 +1,23 @@
+#sidebar .bar {flex-wrap:nowrap;overflow-wrap:anywhere}
+#sidebar .switch a {font-size:14px;padding-inline:6px}
+#sidebar .bar div {min-width:0}
+#sidebar nav a {flex-shrink:0}
+#entries {scroll-margin:100px}
+#entries input {font-size:16px;width:min(100%,380px)}
+#records {margin-block:13px}
+#records details {border-top:1px solid var(--line)}
+#records summary {display:flex;align-items:center;gap:12px;cursor:pointer;padding:16px 0}
+#records summary::before {content:'›';color:var(--ac);font-size:19px}
+#records details[open] summary::before {transform:rotate(90deg)}
+#records summary b {flex:1}
+#records summary span {max-width:45%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:var(--muted);font-size:14px}
+#records dl {border-radius:16px;background:#fff9;padding:12px 18px;display:grid;gap:9px;margin:0 0 14px}
+#records dl div {display:grid;grid-template-columns:minmax(120px,20%) minmax(0,1fr);gap:14px}
+#records dt {color:var(--muted);font-size:14px}
+#records dd {white-space:pre-wrap;margin:0}
+@media(max-width:600px){
+ #records summary {font-size:14px}
+ #records dl div {grid-template-columns:1fr;gap:2px}
+ #records summary span {max-width:34%}
+ #top a {font-size:14px;padding-inline:5px}
+}

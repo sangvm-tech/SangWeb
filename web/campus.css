@@ -1,0 +1,102 @@
+/* The map and the Agency share one visual hierarchy. Keep the full map controls
+   reachable on narrow screens using a floor picker in place of a scrolling strip. */
+.campus #panel { font-size: 16px; scrollbar-width: thin; }
+.campus #panel p, .campus #panel label, .campus .zone, .campus .person, .campus .campActions {
+  font-size: 14px;
+}
+.campus #panel h2 { display:flex; gap:9px; align-items:center; font-size:21px; }
+.campus .dot { flex:none; }
+.campus #panel .mutebtn { color:var(--violet); }
+.campus .jumpTo, .campus #staffSearch { margin:15px 0; font-size:16px; min-height:46px; }
+.campus .jumpTo { font-size:14px; font-weight:500; }
+.campus .zone {
+  width:100%; color:inherit; text-align:left; padding:12px 14px; border-radius:17px;
+  margin-bottom:8px; background:var(--inner); box-shadow:var(--shine); border:1px solid #ffffff91;
+}
+.campus .zone:hover,.campus .person:hover { background:#fff; color:var(--violet); }
+.campus .zone > span,.campus .person > span:first-of-type { flex:1; min-width:0; overflow-wrap:anywhere; }
+.campus .zone svg { color:var(--violet); }
+.campus .zone small,.campus .person small,.campus #campNotice { font-size:13px; }
+.campus .person { gap:10px; min-width:0; justify-content:start; text-align:left; }
+.campus .workState { font-size:12px; font-weight:500; color:#626579; background:#e6e7f7; border-radius:18px; padding:5px 9px; }
+.campus .workState.doing { color:#006349; background:#d7f4e9; }
+.campus .workState.needs { color:#88450e; background:#ffead1; }
+.campus .campActions { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+.campus .campActions > a { flex:1 0 auto; min-height:44px; padding:10px; }
+.campus .archiveLink { width:100%; justify-content:start; padding:18px 0 4px; color:var(--gray); font-size:14px; font-weight:500; }
+.campus .archiveLink:hover { color:var(--violet); }
+.campus #dispatch { margin-top:18px; border-top:1px solid var(--line); }
+.campus #dispatch textarea { min-height:94px; font-size:16px; }
+.campus .campDirectory { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:18px; margin:8px 0 22px; }
+.campus .campDirectory h3 { margin-top:0; color:var(--violet); }
+.campus .campDirectory section { min-width:0; background:#ffffff94; border-radius:18px; padding:14px; }
+.campus #mapTop { --side:195px; padding-inline:18px; }
+.campus #map #floors button { padding-inline:8px; font-size:14px; }
+.campus #map #floors select { display:none; }
+.campus #map .tag.attn:not(.busy) .dot { box-shadow:0 0 0 4px #f3b22473; }
+.campus .flat .tag { white-space:normal; padding:10px; min-width:0; }
+.campus .flat .tag span { white-space:normal; overflow-wrap:anywhere; }
+@container (max-width: 1060px) {
+  .campus #map #floors { min-width:min(100%,215px); padding:3px; }
+  .campus #map #floors button { display:none; }
+  .campus #map #floors select {
+    display:block; width:100%; min-width:0; height:100%; color:var(--glass-ink); cursor:pointer;
+    text-align:center; text-align-last:center; border:0; border-radius:12px; padding:0 27px 0 9px;
+    font:600 14px Be, sans-serif; box-shadow:none; appearance:none;
+    background:linear-gradient(45deg, transparent 50%,currentColor 51%) right 16px center/5px 5px no-repeat,
+      linear-gradient(135deg,currentColor 50%,transparent 51%) right 11px center/5px 5px no-repeat;
+  }
+  .campus #map #floors option {color:#272345; background:white;}
+}
+@container (max-width:910px) { .campus #mapTop { --side:142px; padding-inline:12px; } }
+@container (max-width:700px) { .campus #mapTop { --side:84px; } }
+@container (max-width:545px) {
+  .campus #mapTop { grid-template-areas:"expand floors weather" "title title title" "stats stats stats"; }
+  .campus #mapTop #stats { grid-area:stats; justify-self:start; font-size:12px; }
+}
+@container (max-width:470px) {
+  .campus #mapTop { --side:49px; padding-inline:7px; }
+  .campus #map #floors select { font-size:16px; }
+  .campus #labels:not(.flat) .tag {max-width:calc(48% - 8px);padding:5px 6px;}
+}
+@media (min-width:851px) and (max-width:1180px) {
+  .campus header {padding:0 12px;gap:8px}
+  .campus nav {gap:0}
+  .campus nav button {padding-inline:9px;}
+  .campus .rail {gap:6px}
+  .campus #model {display:none}
+}
+@media (min-width:851px) and (max-width:965px) {
+  .campus nav button svg {display:none}
+}
+@media (max-width:580px) {
+  .campus #model {display:none}
+  .campus nav {gap:0; padding:3px 2px}
+  .campus nav button {font-size:12px; padding:6px 3px; min-width:0}
+  .campus header {padding-inline:10px}
+  .campus .rail {gap:4px}
+  .campus #panel {padding-bottom:max(32px,env(safe-area-inset-bottom))}
+  .campus .jumpTo {font-size:16px}
+}
+@media (max-width:365px) {
+  .campus nav button {font-size:11px;}
+  .campus #brand img {width:133px}
+}
+.campus .projectFilter {
+ display:flex; justify-content:space-between; align-items:center; gap:10px;
+ background:#ffffff90; box-shadow:var(--shine); border-radius:14px; padding:10px 12px; margin-bottom:15px; font-size:14px;
+}
+.campus .projectFilter span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.campus .projectFilter button { flex:none; }
+.rail .management {
+ flex-direction:column; gap:2px; line-height:1.2; color:inherit; padding:5px 9px;
+ min-height:44px; white-space:nowrap; font-size:14px; border-radius:12px;
+}
+.rail .management small { margin:0; font-size:12px; color:var(--gray); font-weight:500; }
+.rail .management:hover { background:#fff8; color:var(--violet); }
+.campus .techIntro {padding:12px 0;color:var(--violet)}
+.campus .techIntro small {font-weight:700;letter-spacing:.06em}
+.techNav {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+.techNav button{padding:9px 6px;justify-content:center;font-size:14px}
+body[data-visit] .rail .management{display:flex}
+.campus #panel a.full {margin-top:12px}

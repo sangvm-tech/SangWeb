@@ -1,0 +1,25 @@
+dist/
+node_modules/
+*.sqlite*
+.env*
+
+# Local state and credentials
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+*.gguf
+*.safetensors
+.dev.vars*
+.wrangler/
+__pycache__/
+.venv/
+*.py[cod]
+.DS_Store
+.var/
+.venv/
+runtime/
+*.tgz
+*.zip
+!.env.example

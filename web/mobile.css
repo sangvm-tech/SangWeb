@@ -1,0 +1,33 @@
+#mobileDock,.standalone .installLink{display:none}
+.accessCard .installLink{display:flex;min-height:44px;padding:8px 7px;margin-top:9px;color:var(--ac);font-size:.94rem}
+.standalone .accessCard .installLink{display:none}
+@media (max-width:840px){
+ .standalone #mobileDock{
+   position:fixed;z-index:3;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));
+   bottom:max(8px,env(safe-area-inset-bottom));margin:auto;max-width:530px;display:grid;
+   grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:5px;background:#fffffff0;
+   border:1px solid white;box-shadow:0 5px 29px #21154622;border-radius:23px;
+   -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)
+ }
+ .standalone #mobileDock a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;
+  min-width:0;min-height:54px;font-size:clamp(.75rem,3.35vw,.87rem);line-height:1.15;
+  border-radius:18px;text-decoration:none;color:var(--muted);font-weight:600;padding:5px 1px;background:none;border:none}
+ .standalone #mobileDock svg{width:22px;height:22px}
+ .standalone #mobileDock a[aria-current]{color:var(--ac);background:var(--pale)}
+ .standalone body:is(.open,.menu):has(#mobileDock) #mobileDock,
+ .standalone body:has(#staffEntry:not([hidden]),dialog[open],input:focus,textarea:focus,[contenteditable=true]:focus,#rail.open) #mobileDock{display:none}
+ .standalone body:has(#mobileDock){
+   padding-top:env(safe-area-inset-top);padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
+   padding-bottom:calc(84px + env(safe-area-inset-bottom))
+ }
+ .standalone body:has(#mobileDock) :is(#feedback,#notice,#toast){bottom:calc(90px + env(safe-area-inset-bottom))}
+ .standalone #sidebar,.standalone #rail{top:max(8px, env(safe-area-inset-top))}
+ .standalone #top{top:max(6px, env(safe-area-inset-top));padding-top:8px}
+ .standalone input,.standalone select,.standalone textarea{font-size:16px}
+ .standalone #top .pill{font-size:12px}
+}
+@media(max-width:520px){
+ #top:has(#project) #project{flex:1;max-width:none;width:55vw}
+ #top:has(#project) .bar{width:100%;justify-content:flex-end}
+ #top:has(#project) .bar .pill{margin-right:auto}
+}

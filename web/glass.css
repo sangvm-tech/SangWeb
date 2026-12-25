@@ -1,0 +1,202 @@
+/* The website and the installed app share these surfaces and their contrast rules. */
+body{
+ --violet:#5637cc;--line:#57439125;--gray:#575973;--soft:#e9e5ffbb;
+ --rim:inset 1px 1.4px 1px #fff,inset -1px -1px 1px #ffffffad,inset 0 -6px 14px #7370c008;
+ --shadow:0 10px 32px #38427b11,0 2px 5px #4135770a;
+ --haze:blur(20px) saturate(145%);
+ --pane:radial-gradient(115% 88% at 4% -25%,#ffffffc4,transparent 76%),
+    linear-gradient(126deg,#ffffff91,#f8faff75 65%,#ffffffad);
+ --inner:linear-gradient(156deg,#ffffffc9,#ffffff59);
+ --shine:inset 0 1px 1.5px #fff,inset 0 -1px 1px #ffffff99,0 2px 7px #352b770c;
+ --purple:radial-gradient(100% 80% at 17% -31%,#fff9,transparent),linear-gradient(154deg,#7857f1,#6040dd 58%,#5031c7);
+ color:#232540;
+ background:#edf0ff
+}
+body:before{
+ position:fixed;content:"";inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(60% 74% at 88% 20%,#afe5fdab,transparent 85%),
+ radial-gradient(54% 68% at 4% 20%,#b4a4ff8a,transparent 84%),
+ radial-gradient(55% 65% at 62% 92%,#d8bdff85,transparent 84%),
+ linear-gradient(135deg,#edf2ff,#f4f2ff 47%,#daeaff)
+}
+header,#panel,.chatRoom,.card,dialog,.signin,#map #weatherPanel,#journey,#updateNotice{
+ background:var(--pane);box-shadow:var(--rim),var(--shadow);
+ border-color:#ffffffbb;-webkit-backdrop-filter:var(--haze);backdrop-filter:var(--haze)
+}
+header{background-color:#ffffff59;box-shadow:inset 0 -1px 1px #ffffffd9}
+nav,.tabs,.chatModes{
+ background:linear-gradient(125deg,#ffffff63,#d9ddfb63);padding:4px;
+ border:1px solid #ffffffbf;border-radius:19px;box-shadow:var(--shine)
+}
+.tabs{width:fit-content;max-width:100%;flex-wrap:wrap}
+.tabs button:not(.active){background:transparent}
+nav button,.tabs button,.chatModes button{border-radius:14px;color:#494865}
+nav button.active,.tabs button.active,.chatModes button[aria-pressed=true],
+.primary,#send,.mine .chatBubble{
+ background:var(--purple);color:white;
+ box-shadow:inset 0 1px 1.5px #ffffffa1,inset 0 -1.5px 2px #2f1f9694,0 3px 10px #5637c728
+}
+.primary,#send,.outline{border-radius:15px}
+.primary:hover,#send:hover,nav button.active:hover{background-color:#4932c1;color:white;filter:brightness(.96)}
+:where(button,a):active:not(:disabled){filter:brightness(.93)}
+:where(button,a,summary):focus-visible{outline:3px solid #6446db;outline-offset:2px}
+#owner{background:linear-gradient(145deg,#fff,#cec4ff);box-shadow:var(--shine)}
+#model{color:#844815}#model.online{color:#115d4c}
+#panel{
+ border-left:1px solid #fff9;background-color:#ffffff4f;
+ box-shadow:inset 1px 0 #fff9,inset 0 1px #fff7
+}
+#map{box-shadow:inset 0 1px #ffffff9c}
+#map #floors button{font-weight:600}
+#map #floors{overscroll-behavior-inline:contain}
+#map #floors button:not(.active){text-shadow:0 1px 6px #ffffff24}
+#map .tag,#journey,#map #weatherPanel,dialog,.signin,#updateNotice{
+ background-color:rgba(243,245,255,.78)
+}
+#map .tag{
+ background-image:var(--pane);background-color:#f5f8ffb8;color:#27274a;
+ box-shadow:var(--rim),0 4px 12px #1d1b4d29;
+ -webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)
+}
+#map .tag:after{border-top-color:#f9faffeb}
+#map .tag:is(:hover,.busy){
+ background:linear-gradient(150deg,#423c74dc,#252042f5);color:white;
+ box-shadow:inset 0 1px 2px #fff8,0 4px 10px #211c5733
+}
+#map .tag:is(:hover,.busy):after{border-top-color:#29244d}
+#journey{background-color:#f6f7ffbc}
+#map #weatherPanel,dialog{box-shadow:var(--rim),0 18px 55px #23225538}
+dialog::backdrop{background:#25264952;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.card,dialog,.signin{border-radius:22px}
+.card.selected{border-color:#8571ed;box-shadow:var(--rim),0 0 0 2px #7159ea3d,var(--shadow)}
+.card:is(button):hover,.person:hover,.list:hover{background-color:#ffffff80}
+.card p,#panel p,dialog p,.pageHead p,.card label{font-size:14px}
+.pre,.chatBubble .pre{font-size:1rem;line-height:1.68}
+.card .pre,.row>*:not(svg),.videoBox>*,.history>*{min-width:0}
+.person,.list{border:1px solid #fff9;border-radius:16px;padding:12px;margin:9px 0}
+.outline,.list,.person,.chatBubble,.chatInput,.chips span,.pill,.step span,.chatQuote,
+.summary,#nowWeather,#tripIcon,#weatherChoices [aria-pressed=true],.chatRoster label:has(:checked){
+ background-image:var(--inner);box-shadow:var(--shine);border-color:#ffffffba
+}
+.outline{background-color:#e2dfff77;border-color:#a597ff61;color:#4d36b8}
+.outline:hover{background-color:#dbd4ff}
+.chips span,.step span,.pill{color:#494968;background-color:#d5d9f680;font-size:12px}
+.pill.done{background-color:#a4efdccc;color:#06684e}
+.pill.failed{background-color:#ffbccbba;color:#8e1930}
+.summary,.director .chatBubble,.chatQuote{background:linear-gradient(127deg,#f2efffce,#ded8ff99)}
+#nowWeather{background-color:#cccaffad}
+#weatherChoices [aria-pressed=true]{background-color:#c7bbff88}
+input:not([type=checkbox],[type=range]),textarea:not(#chatText,#meetingText),select,.chatInput{
+ border:1px solid #7367bc42;border-radius:14px;background-color:#ffffffa8;
+ box-shadow:inset 0 2px 5px #3d328307,0 1px 1px #ffffffd9
+}
+input:not([type=checkbox],[type=range]):focus,textarea:not(#chatText,#meetingText):focus,select:focus,.chatInput:focus-within{
+ background-color:#fffffff2;outline:none;border-color:#826beb;box-shadow:0 0 0 3px #7853e624
+}
+textarea::placeholder,input::placeholder{color:#686982}
+input[type=checkbox]{accent-color:var(--violet)}
+input[type=file]::file-selector-button{
+ background:var(--inner);border:1px solid #aaa2de5c;border-radius:10px;padding:7px 10px;
+ font:inherit;color:var(--violet);font-weight:500;cursor:pointer;margin-inline-end:10px
+}
+#chatLog{background:linear-gradient(155deg,#dfe7ff59,#f4f6fc40)}
+.chatHead,#chatForm,#meetingForm{background:var(--inner)}
+.chatBubble{background-color:#ffffff82}
+.mine .chatBubble{background-image:var(--purple)}
+.chatModes{border-radius:15px;padding:3px}
+.chatModes button{border-radius:11px}
+#chatStatus,.chatFoot small{color:#494377}
+#toast,#syncError{
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+ box-shadow:inset 0 1px 2px #ffffff5e,var(--shadow)
+}
+#toast{background:#29264be8}
+#syncError{background:#fff4d9ed}
+#updateNotice{
+ position:fixed;z-index:15;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:8px;max-width:95vw;width:max-content;border-radius:18px;padding:7px 8px 7px 16px;font-size:14px
+}
+#applyRelease{padding:9px 12px}
+.videoBox{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+.stage{
+ position:relative;background:linear-gradient(148deg,#403d6ce6,#191a34f5);
+ border-radius:22px;box-shadow:inset 0 1px 2px #ffffff70,0 10px 30px #383d781c;
+ border:1px solid #fff9
+}
+.stage video:not([src]){background:transparent}
+.stage small{color:#eeebff}
+@media(max-width:850px){
+ #panel{border:0;border-top:1px solid #fff9;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ .videoBox{grid-template-columns:minmax(0,1fr)}
+ .videoBox video{height:min(52vh,350px)}
+ input:not([type=checkbox]),select,textarea,#chatProject{font-size:16px}
+ .chatRoom{border-radius:18px}
+ .tabs button{padding-inline:12px}
+ header{padding-top:max(10px,env(safe-area-inset-top))}
+ nav{padding:3px}
+ #page{padding-bottom:max(35px,env(safe-area-inset-bottom))}
+}
+@media(max-width:690px){
+ .chatRoom{border-radius:0}
+}
+@media(max-width:580px){
+ nav{margin-inline:-4px;width:calc(100% + 8px)}
+ nav button{border-radius:14px}
+ .card,dialog{border-radius:18px}
+ .tabs{gap:2px;padding:3px}
+ .tabs button{padding-inline:9px}
+}
+@media(min-width:851px) and (max-width:920px){
+ header{padding-inline:12px}
+ nav{padding:3px;gap:1px}
+ nav button{gap:4px;padding-inline:5px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ body{--pane:linear-gradient(120deg,#fff,#eff1ff)}
+ #map .tag{background-color:#fff}
+}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ body{--pane:linear-gradient(#f5f6ff,#f5f6ff);--haze:none}
+ body:before{display:none}
+ #map .tag,#toast,dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+ #map :is(#floors,#weatherButton,#expand,#zoom,#motion,#sceneOptions button,#all){
+  -webkit-backdrop-filter:none;backdrop-filter:none
+ }
+}
+#pickVideo{color:white;gap:12px;flex-direction:column;min-height:250px;width:100%;height:min(50vh,450px);padding:20px;background:radial-gradient(42% 58% at 50% 45%,#8c8afc3d,transparent)}
+#pickVideo svg{width:68px;height:68px;padding:16px;background:linear-gradient(140deg,#ffffff38,#ffffff0f);border-radius:22px;box-shadow:inset 0 1px 1px #fff8,0 5px 18px #12133d44}
+#pickVideo:hover{background-color:#ffffff0a}
+.transfer{background:var(--inner);box-shadow:var(--shine);padding:15px;border-radius:17px;margin:6px 0 20px}
+.transfer h3{display:flex;gap:8px;align-items:center;font-size:16px;margin:0 0 8px}
+.transfer .actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.transfer .actions>*{flex:auto;font-size:14px;white-space:nowrap;padding-inline:10px}
+.transfer small{font-size:13px;overflow-wrap:anywhere}
+.transfer p{margin-bottom:0!important;font-size:13px}
+#transferStatus:not(:empty){color:#4d319d;font-weight:500;margin-top:9px}
+#clipChoice{margin:12px 0}
+#shareClip{margin-top:12px}
+#saveClip:disabled{cursor:default}
+@media(max-width:850px){#pickVideo{height:250px}}
+
+#commonsPanel>.mutebtn{margin-bottom:22px}
+.commonRoom{background:var(--inner);padding:15px;border-radius:18px;margin-top:14px;box-shadow:var(--shine)}
+.commonRoom>button{width:100%;justify-content:flex-start;margin-bottom:10px;font-size:16px}
+.commonRoom>button[aria-pressed=true],.commonRoom>button>svg:first-child{color:var(--violet)}
+.commonRoom:first-of-type>button>svg:first-child,.commonTag:first-child svg{color:#ac481f}
+.commonRoom:nth-of-type(2)>button>svg:first-child,.commonTag:nth-child(2) svg{color:#187766}
+.commonTag:hover svg{color:white}
+.commonRoom>button svg:last-child,.guest>small{margin-left:auto}
+.guest{border-top:1px solid var(--line);padding:10px 0;gap:8px;font-size:14px}
+.guest>small{color:#5031bc;text-align:right;max-width:40%}
+.guest small{margin-top:0}
+@container (max-width:385px){.commonTag svg{display:none}}
+
+.commonList{display:flex;flex-direction:column}
+.commonRoom.inSession{order:-1;box-shadow:var(--shine),inset 0 0 0 2px #8768e6a8}
+.commonRoom:nth-of-type(3)>button>svg:first-child,.commonTag:nth-child(3) svg{color:#6040ce}
+.commonRoom:nth-of-type(4)>button>svg:first-child,.commonTag:nth-child(4) svg{color:#116f88}
+#map .commonTag:is(:hover,.busy) svg{color:white}
+.meetingInfo{background:linear-gradient(120deg,#e8e1ffbb,#d3edff8f);padding:11px 13px;border-radius:13px;margin-bottom:8px;overflow-wrap:anywhere}
+.meetingInfo small{margin:0 0 3px;font-size:13px;color:#5538a4}
+#panel .meetingInfo p{margin:5px 0 0;max-height:8em;overflow:auto;line-height:1.55;color:#393757}
+.meetingDemo{padding:7px 3px;font-size:14px;color:#5031be}

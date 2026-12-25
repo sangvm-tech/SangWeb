@@ -1,0 +1,45 @@
+<section id="staffEntry" aria-labelledby="welcome">
+  <div class="glass accessCard">
+    <div class="badgeArt">
+      <img src="/sang-lab-os.svg" width="176" height="35" alt="SANG LAB OS">
+      <svg role="presentation" aria-hidden="true" viewBox="0 0 102 70" width="100" height="70">
+        <defs>
+          <linearGradient id="coat" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ffc882"/><stop offset="1" stop-color="#ed9055"/></linearGradient>
+        </defs>
+        <ellipse fill="#d1c6fc" opacity=".55" cx="53" cy="62" rx="41" ry="5"/>
+        <path d="M76 55Q97 58 92 41Q89 33 84 38" stroke="#e99252" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <rect x="30" y="27" width="54" height="36" rx="18" fill="url(#coat)"/>
+        <path d="M61 29q3 5 1 9m9-6q2 3 0 7" stroke="#de7647" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path fill="url(#coat)" d="M12 35 14 14q0-5 5-2l13 9q6-1 12 0l12-8q5-3 5 2l1 20c9 21-4 27-25 27S4 55 12 35"/>
+        <path fill="#f48e84" d="m18 19 8 6-9 5m39-11-8 6 9 5"/>
+        <path stroke="#df774d" stroke-width="3.5" stroke-linecap="round" d="m31 23 1 4m5-5v7m6-6-1 4"/>
+        <path fill="#fff2dc" d="M37 40C28 40 34 49 13 51Q18 63 37 62Q55 62 61 51C41 49 47 40 37 40"/>
+        <g fill="none" stroke="#603c45" stroke-width="2" stroke-linecap="round">
+          <path d="M20 40q4 4 8 0m18 0q4 4 8 0M37 46q-2 4-5 1m5-1q2 4 5 1"/>
+          <path d="M35 44h4l-2 2z" fill="#603c45"/>
+        </g>
+        <g fill="#ffbd84"><ellipse cx="22" cy="59" rx="9" ry="5"/><ellipse cx="52" cy="59" rx="9" ry="5"/></g>
+        <g fill="#8062de" stroke="#8062de" stroke-linecap="round" stroke-width="2" stroke-linejoin="round">
+          <path fill="none" d="M66 15h6l-6 6h6M78 3h9l-9 9h9"/>
+        </g>
+      </svg>
+    </div>
+    <h1 id="welcome">Đăng nhập nhân viên</h1>
+    <p>Dùng tài khoản do quản lý cấp để xem và cập nhật công việc.</p>
+    <form id="staffLogin" method="post" action="/staff-api/login">
+      <label>Tên đăng nhập
+        <input name="username" required maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ví dụ, minh.an">
+      </label>
+      <div class="passField">
+        <label for="accessPass">Mật khẩu</label>
+        <input id="accessPass" name="password" required type="password" maxlength="128" autocomplete="current-password">
+        <button id="revealLogin" type="button" class="ghost small" aria-pressed="false">Hiện</button>
+      </div>
+      <output id="loginIssue" role="alert"></output>
+      <button class="primary" type="submit">Đăng nhập</button>
+    </form>
+    <small>Quên mật khẩu? Liên hệ quản lý để đặt lại.</small>
+    <a id="managerLink" target="_top" href="/signin-with-chatgpt?return_to=/">Đăng nhập quản lý với ChatGPT</a>
+    <a class="installLink" href="/app">Cài SANG LAB OS trên điện thoại</a>
+  </div>
+</section>

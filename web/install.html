@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi" data-install>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cài SANG LAB OS trên điện thoại</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/install.css">
+<meta name="theme-color" content="#f2f2fe">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SANG LAB OS">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/mobile.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="/sang-lab-os.svg" width="178" height="36" alt="SANG LAB OS">
+      <a class="web" href="/?live=1">Mở bản web</a>
+    </header>
+    <article>
+      <section class="intro">
+        <img class="mark" src="/sang-192.png" width="86" height="86" alt="">
+        <div>
+          <h1>Cài SANG LAB OS</h1>
+          <p>Mở Agency, TinyPop và văn phòng 3D từ màn hình chính. Dùng tài khoản và phân quyền hiện tại của bạn.</p>
+        </div>
+      </section>
+      <section id="guide">
+        <div id="installNote" role="status"></div>
+        <button class="primary" type="button" id="installNow" hidden>Cài ứng dụng</button>
+        <div class="choices" role="group" aria-label="Chọn điện thoại">
+          <button type="button" aria-pressed="true" id="tab-ios" aria-controls="steps-ios">iPhone / iPad</button>
+          <button type="button" aria-pressed="false" id="tab-android" aria-controls="steps-android">Android</button>
+        </div>
+        <ol id="steps-ios">
+          <li>Mở trang này trong <b>Safari</b>.</li>
+          <li>Nhấn <b>Chia sẻ</b> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg> rồi chọn <b>Thêm vào MH chính</b>. Nếu chưa thấy, kéo xuống và chọn <b>Sửa tác vụ</b>.</li>
+          <li>Bật <b>Mở dưới dạng ứng dụng web</b> nếu có, rồi nhấn <b>Thêm</b>.</li>
+        </ol>
+        <ol id="steps-android" hidden>
+          <li>Mở trang này trong <b>Chrome</b>.</li>
+          <li>Nhấn <b>Cài ứng dụng</b> nếu nút xuất hiện. Bạn cũng có thể mở menu <b>⋮</b> và chọn <b>Thêm vào màn hình chính</b>.</li>
+          <li>Chọn <b>Cài đặt</b> hoặc <b>Thêm</b>. Mở SANG LAB OS từ màn hình chính và đăng nhập.</li>
+        </ol>
+      </section>
+      <section id="installed" hidden>
+        <h2>Đang mở trong ứng dụng</h2>
+        <a class="primary" href="/?live=1">Vào SANG LAB OS</a>
+      </section>
+      <aside>
+        <div class="qr"><img src="/install-code.svg" width="205" height="205" alt="SANG LAB OS"></div>
+        <h2>Liên kết cài ứng dụng</h2>
+        <button id="copyApp" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>
+          Sao chép liên kết cài đặt
+        </button>
+        <div id="copyNote" role="status"></div>
+      </aside>
+    </article>
+    <footer>Ứng dụng cần Internet. Sau khi cài, bạn có thể cần đăng nhập lại trên điện thoại.</footer>
+  </main>
+</body>
+</html>

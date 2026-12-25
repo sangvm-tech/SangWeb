@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi" data-release="__RELEASE__">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANG LAB OS • Khu tự trị</title>
+<link rel="stylesheet" href="style.css"><meta name="application-name" content="SANG LAB OS">
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="campus.css">
+<meta name="apple-mobile-web-app-title" content="SANG LAB OS">
+<meta name="theme-color" content="#5935DE">
+<link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/sang-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/mobile.css">
+<script src="/mobile.js"></script>
+</head>
+<body>
+<header><button id="brand" onclick="go(0)" title="Về Khu tự trị"><img src="/sang-lab-os.svg" width="200" height="40" alt="SANG LAB OS"></button>
+<nav id="nav"></nav>
+<div class="rail"><a href="/" class="management" aria-label="Quản lý, phiên bản v17">Quản lý<small>v17</small></a><button id="model" onclick="modelInfo()">Đang kết nối</button><button id="owner" title="Hồ sơ và đăng xuất" aria-label="Hồ sơ của tôi" onclick="profile()">Tôi</button></div></header>
+<div id="syncError" hidden><span id="syncText"></span> <button onclick="saveError=false;location.reload()">Tải lại</button></div>
+<div id="updateNotice" role="status" hidden><span>Bản mới đã sẵn sàng</span><button class="primary" id="applyRelease">Cập nhật</button><button class="square" aria-label="Để sau" onclick="this.parentNode.hidden=true">✕</button></div>
+<main id="home">
+<section id="map">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="mapTop">
+ <h1>Khu tự trị</h1>
+ <div id="stats"></div>
+ <div id="floors" role="group" aria-label="Chọn tầng"></div>
+ <div class="mapActions">
+  <div id="weatherPicker" hidden>
+   <button id="weatherButton" aria-label="Thời tiết" aria-expanded="false" aria-controls="weatherPanel"></button>
+   <section id="weatherPanel" aria-labelledby="weatherTitle" hidden>
+    <div class="row between"><h2 id="weatherTitle">Thời tiết địa phương</h2>
+     <button class="square" id="weatherReload" aria-label="Cập nhật thời tiết" title="Cập nhật thời tiết"></button>
+    </div>
+    <div id="nowWeather">
+     <div id="weatherPlace"></div>
+     <div id="weatherReading"></div>
+     <div id="sunHours" hidden></div>
+    </div>
+    <p id="weatherStatus" role="status"></p>
+    <button id="weatherLocate" class="outline full"></button>
+    <form id="citySearch" role="search">
+     <input id="cityQuery" aria-label="Tìm thành phố" placeholder="Nhập thành phố" type="search" required minlength="2" maxlength="90" autocomplete="off">
+     <button class="primary" type="submit">Tìm</button>
+    </form>
+    <div id="cityResults" aria-live="polite"></div>
+    <details id="manualSky"><summary>Chọn cảnh thủ công</summary><div id="weatherChoices"></div></details>
+    <p class="weatherSource">Nguồn <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Cập nhật mỗi 15 phút.<br>Chỉ gửi tọa độ đã làm tròn đến Open-Meteo.</p>
+   </section>
+  </div>
+  <button class="square" id="expand" title="Mở rộng bản đồ" onclick="wide()"></button>
+ </div>
+</div>
+<div id="scene"><div id="labels"></div><span id="traveler" aria-hidden="true" hidden></span></div>
+<div id="journey" hidden>
+ <span id="tripIcon"></span>
+ <div id="tripText"><small id="tripCaption"></small><b id="tripAction" role="status"></b></div>
+ <button id="followTrip" class="square"></button>
+ <button id="tripDetails"></button>
+ <button id="endTrip" class="square" title="Đóng hoạt ảnh" aria-label="Đóng hoạt ảnh, giữ nguyên công việc">✕</button>
+</div>
+<div id="tools">
+ <div class="viewControls"><div id="zoom"></div><button class="square" id="motion" hidden></button></div>
+ <div id="sceneOptions" role="group" aria-label="Hiển thị trên bản đồ">
+  <button type="button" id="deskToggle" aria-controls="scene" hidden>Về đúng chỗ</button>
+  <button type="button" id="weatherToggle" aria-controls="sky weatherPicker" hidden>Tắt thời tiết</button>
+ </div>
+ <button id="all" title="Nhân sự" onclick="directory()"></button>
+</div>
+</section>
+<aside id="panel"></aside>
+</main>
+<div id="page" hidden></div>
+<dialog id="dialog"></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="three.min.js"></script><script src="icons.js"></script><script src="assignment-motion.js"></script><script src="staff-motion.js"></script><script src="local-weather.js"></script><script src="weather.js"></script><script src="meetings.js"></script><script src="commons.js"></script><script src="companions.js"></script><script src="office.js"></script><script src="media.js"></script><script src="chat.js"></script><script src="team.js"></script><script src="campus.js"></script><script src="app.js"></script>
+</body></html>

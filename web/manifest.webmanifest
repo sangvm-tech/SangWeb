@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "SANG LAB OS",
+  "short_name": "SANG LAB OS",
+  "description": "Quản lý Agency, TinyPop, bảng giao việc và văn phòng 3D.",
+  "lang": "vi",
+  "start_url": "/?live=1&source=app",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#f2f2fe",
+  "background_color": "#f5f6fe",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {"src": "/sang-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/sang-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name":"Bảng giao việc","url":"/team?live=1"},
+    {"name":"Văn phòng 3D","url":"/office?live=1"},
+    {"name":"Trung tâm kỹ thuật","url":"/engineering?live=1"}
+  ]
+}

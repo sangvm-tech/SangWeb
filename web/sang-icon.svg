@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="SANG LAB OS"><title>SANG LAB OS</title><defs>
+  <linearGradient id="tile" x1=".1" y1="0" x2=".9" y2="1">
+    <stop stop-color="#845DFF"/><stop offset=".55" stop-color="#5935DE"/><stop offset="1" stop-color="#3618A8"/>
+  </linearGradient>
+  <linearGradient id="fold" x1="0" y1=".35" x2="1" y2=".65">
+    <stop stop-color="#ACA0FF"/><stop offset=".48" stop-color="#F1EFFF"/><stop offset="1" stop-color="#8476FC"/>
+  </linearGradient>
+  <linearGradient id="mint" x1=".1" y1="1" x2=".9" y2="0">
+    <stop stop-color="#36E1CE"/><stop offset="1" stop-color="#ACFFF2"/>
+  </linearGradient>
+</defs>
+<rect width="100" height="100" rx="24" fill="url(#tile)"/>
+<path fill="url(#fold)" d="M19 31 81 52V69L19 48Z"/>
+<path fill="#fff" d="M19 31 50 13 81 31 66 39.7 50 30.5 19 48Z"/>
+<path fill="url(#mint)" d="M81 69 50 87 19 69 34 60.3 50 69.5 81 52Z"/></svg>

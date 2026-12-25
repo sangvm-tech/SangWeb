@@ -1,0 +1,160 @@
+/* Allow for the fifth destination without displacing the account controls. */
+nav button{white-space:nowrap}
+@media(min-width:851px) and (max-width:1160px){
+ nav button{font-size:13px;gap:5px;padding:10px 8px}
+}
+@media(min-width:851px) and (max-width:980px){
+ nav button>span>span{display:none}
+ nav button{padding-inline:6px}
+}
+@media(max-width:580px){
+ nav{gap:0}
+ nav button{padding:7px 1px;gap:4px;min-width:0}
+ nav button>span>span{display:none}
+}
+@media(max-width:369px){nav button{font-size:11px}}
+body:has(.chatRoom){display:flex;flex-direction:column;height:100dvh;min-height:430px}
+body:has(.chatRoom) header{flex:none}
+#page:has(.chatRoom){flex:1;min-height:0;display:flex;width:100%;max-width:1060px;padding:20px 3%}
+.chatRoom{flex:1;min-width:0;display:flex;flex-direction:column;background:white;overflow:hidden;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 32px #38325b08}
+.chatHead{border-bottom:1px solid var(--line);padding:16px 24px}
+.chatHead h1{font-size:23px;letter-spacing:-.65px}
+.chatHead>div{min-width:0}
+#chatNames{color:#595974;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+#chatInvite{white-space:nowrap;padding:6px 13px;min-height:42px}
+#chatFaces{display:flex;align-items:center;padding-left:9px}
+#chatFaces svg{margin-left:-9px;border-radius:50%;box-shadow:0 0 0 2px white}
+#chatInvite>svg{display:none}
+#chatLog{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:14px 24px;background:linear-gradient(155deg,#f9f9ff,#f4f6fc)}
+.chatEmpty{min-height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;max-width:480px;margin:auto;padding:18px 0}
+.chatEmpty>div{display:flex;margin:0 0 14px}
+.chatEmpty svg{border:3px solid white;border-radius:50%;box-shadow:0 2px 5px #34216015}
+.chatEmpty svg:nth-child(2){margin:-12px -7px 0;z-index:1}
+.chatEmpty .outline{margin-top:7px;border-radius:14px;text-align:left;color:#513ba6}
+.chatEmpty p{font-size:14px;max-width:390px;color:#646583}
+.chatOlder{display:flex;margin:4px auto 18px}
+.chatTurn{padding:6px 0 16px}
+.chatTopic{text-align:center;color:#63617b;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.chatLine{display:flex;gap:10px;align-items:flex-start;margin-top:13px}
+.chatLine>svg{margin-top:2px}
+.chatLine.mine{justify-content:flex-end}
+.chatBody{width:fit-content;max-width:min(78%,690px)}
+.chatBody>small{font-size:13px;color:#4a4b6c;margin:0 0 5px;font-weight:500;overflow-wrap:anywhere}
+.chatBubble{background:white;padding:11px 16px;border-radius:4px 18px 18px;border:1px solid #e7e7f2}
+.chatBubble .pre{font-size:15px;line-height:1.65}
+.mine .chatBubble{border-radius:18px 4px 18px 18px;background:#6041d8;color:white;border-color:transparent;text-align:left}
+.mine .chatBody{text-align:right}
+.director .chatBubble{background:#f0edff;border-color:#e0d9fc}
+.chatReply{font-size:13px;font-weight:500;color:#5944b3;margin:0 10px 0 0;padding:5px 0}
+.mine .chatReply{margin-right:0}
+.chatReply:hover{text-decoration:underline}
+.chatWork{max-width:100%;display:flex;color:white;text-align:left;justify-content:flex-start;overflow-wrap:anywhere;background:#ffffff24;margin:0 0 8px;padding:9px 12px}
+.chatWork:hover{background:#ffffff35;color:white}
+.chatWork small{color:#fff}
+.chatBubble blockquote{border-left:3px solid #e3dbff;margin:2px 0 9px;padding-left:10px;overflow-wrap:anywhere;font-size:14px;color:#f1edff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chatProgress{display:flex;align-items:center;gap:10px;justify-content:center;text-align:center;color:#63617b;font-size:14px}
+.chatProgress button:only-child{color:#72728c}
+#chatForm,#meetingForm{padding:13px 20px 11px;border-top:1px solid var(--line)}
+.chatOptions,.chatModes,.chatInput,.chatQuote,.chatFoot,.chatRosterFoot{display:flex;align-items:center;gap:10px}
+.chatOptions{flex-wrap:wrap}
+#chatProject{flex:1;min-width:120px;width:auto;max-width:320px;margin-right:auto;font-size:14px;padding:8px 34px 8px 10px}
+.chatModes{gap:2px;padding:3px;border-radius:12px;background:#f0eefb}
+.chatModes button{padding:6px 12px;border-radius:9px;color:#626181;font-size:14px}
+.chatModes button[aria-pressed=true]{background:white;color:#5435c4;box-shadow:0 1px 4px #36256b1a}
+#chatAttach{font-size:14px;padding:8px 4px}
+.chatInput{background:#f8f9fd;border:1px solid #dcdced;border-radius:16px;padding:6px 8px 6px 13px;margin-top:10px}
+.chatInput:focus-within{border-color:#8167ef;box-shadow:0 0 0 3px #735aca10}
+#chatText,#meetingText{flex:1;min-width:0;min-height:0;resize:none;background:none;border:0;padding:4px 0;font-size:16px;line-height:1.5;outline:none}
+#chatSend,#meetingSubmit{width:44px;height:44px;border-radius:14px;padding:0}
+#chatContext{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:6px}
+.chatQuote{background:var(--soft);border-radius:9px;padding:4px 6px 4px 11px;margin-top:8px;font-size:13px}
+.chatQuote>div{min-width:0;flex:1}
+.chatQuote span,.chatQuote b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chatFoot,.chatRosterFoot{justify-content:space-between}
+.chatFoot small{font-size:13px;color:#686982}
+#chatStatus{color:#553bb0}
+#chatStatus:empty{display:none}
+.chatRoster{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-height:50dvh;overflow:auto}
+.chatRoster h3{margin:6px 0 9px}
+.chatRoster label{display:flex;align-items:center;gap:9px;padding:8px;border-radius:12px;margin:0;cursor:pointer}
+.chatRoster label:has(:checked){background:var(--soft)}
+.chatRoster label span{flex:1}
+.chatRoster small{margin:0}
+.chatRoster input{accent-color:var(--violet);width:17px;height:17px}
+.chatRosterFoot{padding-top:15px;font-size:14px}
+@media(max-width:690px){
+ #page:has(.chatRoom){padding:0}
+ .chatRoom{border:0;border-radius:0}
+ .chatHead{padding:10px 13px}
+ .chatHead h1{font-size:19px}
+ #chatNames{font-size:12px}
+ #chatInvite{padding:7px 9px;font-size:13px;gap:5px}
+ #chatFaces,#chatHint{display:none}
+ #chatInvite>svg{display:block}
+ #chatLog{padding:10px}
+ .chatBody{max-width:85%}
+ .chatLine{gap:6px}
+ .chatLine>svg{width:29px;height:29px}
+ .chatBubble{padding:9px 11px}
+ #chatForm,#meetingForm{padding:9px 11px max(9px,env(safe-area-inset-bottom))}
+ .chatOptions{gap:6px}
+ #chatProject{flex:1 1 42%;min-width:0;max-width:none}
+ .chatModes{flex:none}
+ .chatModes button{padding:6px 8px;font-size:13px}
+ #chatAttach{font-size:13px;padding:5px}
+ .chatInput{margin-top:6px}
+ #chatText,#meetingText{height:47px}
+ #chatContext{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chatQuote:only-child{grid-column:1/-1}
+ .chatProgress{flex-wrap:wrap}
+}
+
+#meetingForm{flex:none}
+.meetingTo,.meetingTo>span{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;color:#5435b4}
+.meetingTo{justify-content:space-between}
+.meetingTo svg,#meetingCounter{flex:none}
+.meetingTo b,#meetingQuote .chatQuote span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.meetingTo .link{flex:none;padding:5px 0}
+#meetingQuote .chatQuote{margin-top:6px}
+#meetingSubmit:disabled{opacity:.52}
+#meetingForm .chatFoot{gap:10px;margin-top:6px}
+#meetingForm .chatInput{margin-top:6px}
+#meetingForm small{font-size:13px;line-height:1.35;margin:0}
+#meetingStatus{color:#4a3b73}
+.chatLine:not(.mine) blockquote{border-color:#aa9adf;color:#524574}
+.speechKind.feedback{background:#d9edff;color:#194c80}
+.meetingThread .chatProgress button:first-of-type:not(:only-child){background:#ebe5ffb3;padding:7px 12px;color:#4d34ac;border-radius:16px;font-size:14px}
+@media(max-height:540px){
+ #meetingForm .chatFoot,.meetingTo b{display:none}
+ #meetingForm{padding-block:6px}
+ #meetingText{height:38px}
+}
+
+/* Project meetings stay in the same log, with a separate reading view. */
+#chatMeeting,.meetingTitle{
+ background:linear-gradient(117deg,#f6f3ffe3,#e3f4ffb0);
+ border:1px solid #ffffffdc;
+ box-shadow:inset 0 1px 0 #fff,0 4px 14px #4f369610;
+ color:#483c82;
+}
+#chatMeeting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 18px;font-size:14px}
+#chatMeeting span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chatMeeting button{white-space:nowrap;flex:none;min-height:40px;padding:0 6px}
+#chatMeeting .live{display:inline-block;margin:0 5px 1px 0}
+.meetingTitle{max-width:610px;text-align:center;margin:6px auto 16px;border-radius:20px;padding:13px 16px;overflow-wrap:anywhere}
+.meetingTitle>div{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600}
+.meetingTitle strong{font-size:18px;display:block;margin-top:5px;line-height:1.4;color:#2e2356}
+.meetingTitle small{display:block;font-size:14px;color:#575576;margin-top:3px}
+.meetingTitle .chatReply{margin:5px 0 0}
+.meetingThread .chatProgress{flex-wrap:wrap;font-size:14px}
+.speechKind{display:inline-block;background:#e8e2ff;color:#5134a2;padding:3px 8px;margin:0 6px 4px 0;border-radius:10px;font-size:12px}
+.speechKind.challenge{background:#ffead8;color:#894414}
+.speechKind.response{background:#d5f6ef;color:#106356}
+.meetingInfo .link{padding:7px 0 2px;font-size:14px}
+nav .chatIndicator{position:relative}
+nav .chatIndicator i.live{position:absolute;display:block;width:8px;height:8px;right:4px;top:5px;box-shadow:0 0 0 2px #fff9}
+@media(max-width:690px){
+ #chatMeeting{padding:1px 9px;font-size:13px}
+ .meetingTitle{padding:10px 12px}
+ .meetingTitle strong{font-size:16px}
+}
