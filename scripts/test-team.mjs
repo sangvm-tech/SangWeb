@@ -61,7 +61,7 @@ await run("work('task')")
 assert.match(element('#formArea').innerHTML,/Gửi kết quả/)
 assert.match(element('#formArea').innerHTML,/rel="noopener noreferrer"/)
 assert.doesNotMatch(element('#formArea').innerHTML,/Hủy việc|<img onerror/)
-assert.match(readFileSync('web/index.html','utf8'),/Quản lý<small>v17<\/small>/)
+assert.match(readFileSync('web/index.html','utf8'),/Quản lý<small data-app-version><\/small>/)
 console.log('Verified role-aware team menus, permissions form, task details, scoped project picker and the management label')
 const staffForm=element('#staffLogin')
 staffForm.reset=()=>{}

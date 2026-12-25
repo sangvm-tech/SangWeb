@@ -219,7 +219,7 @@ async function lab17Client(request, env, u, owner, actor) {
   const state = await lab17Reader(env),
     now = lab17Clock(),
     online = state?.pulse > now - 90000
-  if (!state?.generation) return fail(503, 'Máy chủ v17 đang khởi động. Có thể mở văn phòng cũ.')
+  if (!state?.generation) return fail(503, 'Máy chủ đang khởi động. Có thể mở văn phòng cũ.')
   if (request.method === 'GET' && path.startsWith('/v1/files/')) {
     const record = await db
       .prepare('SELECT name,digest FROM lab17_files WHERE demo=? AND ref=?')

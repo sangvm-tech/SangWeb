@@ -31,3 +31,24 @@
  #top:has(#project) .bar{width:100%;justify-content:flex-end}
  #top:has(#project) .bar .pill{margin-right:auto}
 }
+/* Share one release badge across regular browser and standalone pages. */
+.teamBrand {display:flex;align-items:center;gap:7px}
+.teamBrand small[data-app-version],#welcome small[data-app-version],.intro h1 small[data-app-version] {
+ display:inline-block;vertical-align:middle;margin:0;font:600 .81rem/1.35 Lab,system-ui;letter-spacing:0;
+ padding:3px 8px;border-radius:10px;background:var(--pale,#ebe7ff);color:var(--ac,#5638b4)
+}
+small[data-app-version]:empty{display:none!important}
+#siteUpdate[hidden]{display:none!important}
+#siteUpdate {
+ display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:fixed;z-index:1200;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;transform:translateX(-50%);width:max-content;
+ max-width:min(570px,calc(100vw - 24px));background:#27233cf5;color:#fff;border:1px solid #ffffff22;
+ padding:12px 14px;border-radius:18px;box-shadow:0 6px 28px #1d173734;backdrop-filter:blur(18px);
+ font:500 .9375rem/1.4 Lab,system-ui,sans-serif
+}
+#siteUpdate span{flex:1;min-width:min(220px,100%)}
+#siteUpdate button {color:#38278c;background:#f1edff;border:0;min-height:42px;padding:8px 12px;
+ font:600 .9rem/1.4 Lab,system-ui,sans-serif;cursor:pointer;white-space:nowrap;border-radius:12px}
+#siteUpdate button:last-child {color:#fff;background:#ffffff16}
+@media(max-width:840px){.standalone body:has(#mobileDock) #siteUpdate{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:500px){#siteUpdate span{min-width:100%}#siteUpdate button{flex:1}}

@@ -21,7 +21,7 @@
 <body>
 <header><button id="brand" onclick="go(0)" title="Về Khu tự trị"><img src="/sang-lab-os.svg" width="200" height="40" alt="SANG LAB OS"></button>
 <nav id="nav"></nav>
-<div class="rail"><a href="/" class="management" aria-label="Quản lý, phiên bản v17">Quản lý<small>v17</small></a><button id="model" onclick="modelInfo()">Đang kết nối</button><button id="owner" title="Hồ sơ và đăng xuất" aria-label="Hồ sơ của tôi" onclick="profile()">Tôi</button></div></header>
+<div class="rail"><a href="/" class="management" aria-label="Quản lý">Quản lý<small data-app-version></small></a><button id="model" onclick="modelInfo()">Đang kết nối</button><button id="owner" title="Hồ sơ và đăng xuất" aria-label="Hồ sơ của tôi" onclick="profile()">Tôi</button></div></header>
 <div id="syncError" hidden><span id="syncText"></span> <button onclick="saveError=false;location.reload()">Tải lại</button></div>
 <div id="updateNotice" role="status" hidden><span>Bản mới đã sẵn sàng</span><button class="primary" id="applyRelease">Cập nhật</button><button class="square" aria-label="Để sau" onclick="this.parentNode.hidden=true">✕</button></div>
 <main id="home">

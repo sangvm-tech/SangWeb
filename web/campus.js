@@ -134,7 +134,8 @@ async function loadCampus(){
   if(visitor){
    $('nav').innerHTML='<button class="active" onclick="go(0)">Khu tự trị</button><button onclick="location.assign(\'/engineering\')">Kỹ thuật</button>'
    const back=document.querySelector('.rail a')
-   back.href=state.viewer?.local?'/staff':'/team';back.innerHTML='Việc của tôi'
+   back.href=state.viewer?.local?'/staff':'/team';back.innerHTML='Việc của tôi<small>'+ (globalThis.SangRelease?.label||'') +'</small>'
+   back.setAttribute('aria-label','Việc của tôi '+(globalThis.SangRelease?.label||''))
    $('owner').textContent=state.viewer.name.slice(0,1);$('owner').onclick=()=>location.assign(back.href)
    $('model').onclick=()=>directoryView()
    return
@@ -143,7 +144,7 @@ async function loadCampus(){
   $('nav').innerHTML=tabs.map(([i,k,label])=>'<button class="'+(page===i?'active':'')+'" onclick="go('+i+')">'+icon(k)+'<span>'+label+'</span></button>').join('')
   $('owner').textContent=(state.viewer?.name||state.settings.ceo).trim().split(/\s/).at(-1).slice(0,1)
   $('owner').onclick=()=>state.viewer?.local?location.assign('/staff'):modal(state.settings.ceo,
-   '<p>CEO · SANG LAB OS v17</p><a class="outline full" href="/">Trang tổng quan</a>'+
+   '<p>CEO · SANG LAB OS '+(globalThis.SangRelease?.label||'')+'</p><a class="outline full" href="/">Trang tổng quan</a>'+
    '<div class="campActions"><a class="danger" target="_top" href="/signout-with-chatgpt?return_to=/">Đăng xuất</a></div>')
   $('owner').title='Tài khoản và đăng xuất'
   $('owner').setAttribute('aria-label','Tài khoản và đăng xuất')
@@ -262,7 +263,7 @@ async function loadCampus(){
    version++
    update(await request('state'))
    if(page===0){storeDraft();panel()}
-   toast('Đã tạo dự án trong v17.')
+   toast('Đã tạo dự án.')
    if(page===0&&runs.some(r=>r.id===result.id))watch(result.id)
   }catch(e){toast(saved?'Đã lưu dự án. Mở Công việc để xem.':e.message)}
   finally{sending=false;availability()}

@@ -13,6 +13,12 @@ Chạy `npm test` và bộ kiểm thử Python trong README. Bản triển khai 
 
 D1 lưu tài khoản, lịch sử giao việc và phân quyền. R2 lưu tệp và bản đồng bộ của không gian AI. Cần sao lưu riêng cả hai. Bản lưu mã nguồn không phục hồi được dữ liệu người dùng.
 
+## Số phiên bản
+
+Từ v23, áp dụng thêm `drizzle/0006_site_releases.sql` trên D1. Khi đóng gói cho Sites, truyền số bản đã lưu gần nhất từ `get_site.latest_version_number` qua biến `SITES_LATEST_VERSION` cho `npm run build`. Biến này giúp tính cả các bản đã lưu nhưng chưa phát hành. Nếu bỏ qua, hệ thống đếm các bản dựng khác nhau đã phục vụ từ khi bắt đầu đánh số tự động.
+
+Lần đầu mở một trang hoặc gọi `/version.json`, máy chủ gán số cho mã bản dựng và lưu vào bảng `site_releases`. Tải lại trang hoặc dùng lại cùng gói triển khai sẽ giữ số cũ. Sau khi phát hành, kiểm tra `/version.json` và nhãn phiên bản trong mục **Quản lý**.
+
 ## Điện thoại
 
 Trang cài, tệp manifest, biểu tượng và service worker cần truy cập được qua HTTPS trước đăng nhập. Điểm vào ứng dụng là `/?live=1&source=app`. Ứng dụng dùng chung quyền của web. Service worker chỉ hiển thị trang báo mất mạng nếu tải trang thất bại, không lưu bản sao dữ liệu nội bộ để dùng ngoại tuyến.

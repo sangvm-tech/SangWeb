@@ -75,9 +75,13 @@ assert(menu.indexOf('class="shopWebsite"')>0 && menu.indexOf('class="shopWebsite
 assert(menu.includes('href="https://store.example.invalid/" target="_blank" rel="noopener noreferrer"'))
 assert(menu.includes('href="/office?room=21'))
 S.hosted={online:true,release:"test"}
+globalThis.SangRelease={label:'v85'}
 nav()
+assert($('#sidebar').innerHTML.includes('Cloud v85'))
 assert($('#sidebar').innerHTML.includes('href="/team?scope=tiny"'))
 tiny=false;nav()
+assert($('#sidebar').innerHTML.includes('Cloud v85'))
+assert(home().includes('SANG LAB OS v85'))
 assert($('#sidebar').innerHTML.includes('href="/team?scope=agency"'))
 assert(handOff({id:'a1',tiny:true},{id:'a2'}).includes('scope=tiny&amp;project=a1&amp;source=a2'))
 demo=true;nav();assert(!$('#sidebar').innerHTML.includes('/team?'))

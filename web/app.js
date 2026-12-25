@@ -414,6 +414,7 @@ function modelInfo(){
 let offeredRelease=''
 function checkRelease(release){
  if(!release||release===document.documentElement.dataset.release||offeredRelease===release)return
+ if(globalThis.SangRelease && release!=='roster')return globalThis.SangRelease.check()
  offeredRelease=release
  $('updateNotice').hidden=false
  $('applyRelease').onclick=()=>{

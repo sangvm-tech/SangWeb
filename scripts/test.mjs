@@ -10,7 +10,7 @@ const fixtures=new Map()
 function fixture(who){
  if(!fixtures.has(who)){
   const hash=createHash('sha256').update(who||'owner').digest('hex')
-  const ctx=vm.createContext({console,URL,URLSearchParams,crypto,structuredClone,Response,Request,TextEncoder,atob,setTimeout,
+  const ctx=vm.createContext({console,URL,URLSearchParams,crypto,structuredClone,Response,Headers,Request,TextEncoder,atob,setTimeout,
     fetch:(...args)=>globalThis.fetch(...args),AbortSignal,AbortController,clearTimeout})
   vm.runInContext(source.replace(/const lab17Owner="[^"]+"/,'const lab17Owner="'+hash+'"'),ctx)
   fixtures.set(who,ctx.app)
@@ -24,6 +24,7 @@ db.exec(readFileSync('drizzle/0002_team.sql','utf8'))
 db.exec(readFileSync('drizzle/0003_staff.sql','utf8'))
 db.exec(readFileSync('drizzle/0004_engineering.sql','utf8'))
 db.exec(readFileSync('drizzle/0005_menu_permissions.sql','utf8'))
+db.exec(readFileSync('drizzle/0006_site_releases.sql','utf8'))
 const DB={prepare(sql){
  const q=db.prepare(sql)
  return {bind(...p){this.p=p;return this},all(){return {results:q.all(...this.p)}},first(){return q.get(...this.p||[])},run(){return {meta:q.run(...this.p)}}}
@@ -127,6 +128,7 @@ for(const name of ['glass.css','commons.js','meetings.js']){
 }
 const release=(await (await call('api/ready')).json()).release
 assert.match(release,/^[a-f0-9]{16}$/)
+await (await import('./test-versions.mjs')).testReleases(call,release)
 assert.ok(office.includes('data-release="'+release+'"'))
 assert.equal(new URL(manifest.start_url,'https://example.test').pathname,'/')
 assert.equal(manifest.start_url,'/?live=1&source=app')

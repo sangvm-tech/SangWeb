@@ -36,8 +36,7 @@ async function runQueue(db,path,d,now){
  if(path==='/runner/result')return recordResult(db,d,now)
  return fail(404)
 }
-export default {
- async fetch(request,env){
+async function routeRequest(request,env){
   const u=new URL(request.url),path=u.pathname,db=env.DB,now=Date.now()
   let owner=request.headers.get('oai-authenticated-user-id')
   const post=request.method==='POST'
@@ -50,6 +49,11 @@ export default {
    // Public entry points are allowlisted. A staff session never authorizes the office or the CEO API.
    const get=request.method==='GET'
    if(path.startsWith('/staff-api/'))return await staffAPI(request,env,u)
+   if(get && path==='/version.json'){
+     try{return json({version:await siteVersion(db),release})}
+     catch{return fail(503,'Chưa đọc được phiên bản.')}
+   }
+   if(get && path==='/release.js')return officeAsset(path)
    if(get && (path==='/app'||path==='/app/'))return boardAsset('/install.html')
    if(get && ['/sw.js','/manifest.webmanifest','/sang-192.png','/sang-512.png','/apple-touch-icon.png','/sang-icon.svg','/install-code.svg','/mobile.js','/mobile.css','/install.css'].includes(path))return officeAsset(path)
    if(get && staffAssets.has(path))return boardAsset(path)
@@ -173,5 +177,14 @@ export default {
    const changes=await db.prepare('UPDATE assignments SET lease=NULL,payload=?,updated=MAX(updated+1,?),status=? WHERE id=? AND owner=? AND status=? AND updated=?').bind(JSON.stringify(j),now,j.status,j.id,owner,record.status,record.updated).run()
    return changes.meta.changes?json({}):fail(409)
   }catch(err){return fail(500,'Không thể lưu hoặc tải dữ liệu. Hãy thử lại.')}
+ }
+const pageRoutes=new Set(['/','/hub','/hub.html','/index.html','/team','/team.html','/staff','/staff/','/staff.html',
+  '/office','/visitor.html','/member-hub.html','/engineering','/engineering.html','/app','/app/','/install.html'])
+export default {
+ async fetch(request,env){
+  const response=await routeRequest(request,env)
+  if(request.method==='GET' && response.ok && response.headers.get('Content-Type')?.startsWith('text/html')
+      && pageRoutes.has(new URL(request.url).pathname))return stampSitePage(response,env.DB)
+  return response
  }
 }

@@ -63,7 +63,7 @@ const art='<svg class="art" viewBox="0 0 290 198" aria-hidden="true"><defs><line
 function tiles(rows){return '<div class="tiles">'+rows.map(([key,val,v,sub])=>'<a class="box tile" href="/engineering?view='+v+'">'+esc(key)+'<strong>'+esc(val)+'</strong><small>'+esc(sub||labels[v])+'</small></a>').join('')+'</div>'}
 function health(){
  const h=S.health
- return rule('Web & API','Đã phản hồi')+rule('D1',h.db?'Đã kết nối':'Chưa kết nối')+rule('Worker Agency',h.relay?'Đã kết nối':'Thiếu tín hiệu')+rule('Worker kỹ thuật',h.engine?'Có tín hiệu':'Chưa kết nối')+rule('Lần cuối',when(h.last))+rule('Hàng đợi Agency',h.queue)+rule('TinyPop','Chưa có phép đo trực tiếp')+rule('Bản web',h.release)
+ return rule('Web & API','Đã phản hồi')+rule('D1',h.db?'Đã kết nối':'Chưa kết nối')+rule('Worker Agency',h.relay?'Đã kết nối':'Thiếu tín hiệu')+rule('Worker kỹ thuật',h.engine?'Có tín hiệu':'Chưa kết nối')+rule('Lần cuối',when(h.last))+rule('Hàng đợi Agency',h.queue)+rule('TinyPop','Chưa có phép đo trực tiếp')+rule('Bản web',globalThis.SangRelease?.label||h.release)
 }
 function dashboard(){
  const bugs=R.filter(r=>r.kind==='bug'||r.bugId),features=R.filter(r=>r.kind==='feature'),wait=R.filter(r=>r.state==='waiting')
@@ -203,7 +203,7 @@ function content(){
  case 'perf':return box('Hiệu suất',rule('Hàng đợi Agency',S.health.queue)+rule('Kiểm thử đạt',R.reduce((s,x)=>s+x.pass,0))+rule('Không đạt',R.reduce((s,x)=>s+x.fail,0))+rule('Độ trễ trình duyệt',null))+filtered(issue,'Cần xử lý')
  case 'security':return box('Phân quyền',rule('Chủ sở hữu','Chủ văn phòng · Được bảo vệ')+rule('Cấp tự chủ',S.config.level)+empty('Nhân viên chỉ xem yêu cầu của mình. AI không thể cấp thêm quyền hoặc tự duyệt phát hành.')+href('Quản lý tài khoản','/team?view=members'))
  case 'backup':return box('Bản sao và khôi phục',rule('Thế hệ Agency trước',S.health.backup?'Có tham chiếu bản trước':'Chưa có tham chiếu')+empty('Tham chiếu R2 không bao gồm tài khoản và yêu cầu trên D1. Trước khi phát hành cần sao lưu riêng, thử phục hồi trong môi trường cách ly và xác minh dữ liệu mới. Không tự động phục hồi cơ sở dữ liệu.'))
- case 'release':return box('Phát hành có giám sát',rule('Web hiện tại',S.health.release)+empty('Chưa có bộ triển khai production. Kiểm tra backup, migration, môi trường, bản gốc và phương án rollback trước khi cập nhật.'))+filtered(x=>x.state==='approved','Đã duyệt')+filtered(x=>x.state==='released','Đã phát hành')
+ case 'release':return box('Phát hành có giám sát',rule('Web hiện tại',globalThis.SangRelease?.label||S.health.release)+rule('Mã bản dựng',S.health.release)+empty('Chưa có bộ triển khai production. Kiểm tra backup, migration, môi trường, bản gốc và phương án rollback trước khi cập nhật.'))+filtered(x=>x.state==='approved','Đã duyệt')+filtered(x=>x.state==='released','Đã phát hành')
  case 'approve':return filtered(x=>x.state==='waiting','Bản sửa chờ duyệt')+filtered(x=>x.state==='inbox','Đề nghị từ các phòng')
  case 'changes':return box('Lịch sử thay đổi',list(R.filter(x=>x.commit)))+recordsOf('report')
  case 'docs':return split(recordsOf('doc'),register('doc'))

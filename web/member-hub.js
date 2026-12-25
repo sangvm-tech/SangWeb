@@ -22,7 +22,7 @@ function menu({catalog,scope,view,name}){
   '<a '+(view===x.id?'class="active" aria-current="page"':'class="ghost"')+' href="'+href(scope,x.id)+'">'+ico(x.icon)+esc(x.name)+'</a>').join('')).join('')
  $('#sidebar').innerHTML='<img src="/sang-lab-os.svg" alt="SANG LAB OS"><div class="switch">'+tabs+'</div><nav aria-label="Danh mục được cấp">'+groups+
    '<div class="eyebrow">Cá nhân</div><a class="ghost" href="/team">'+ico(2)+'Bảng giao việc</a><a class="ghost" href="/office">'+ico(0)+'Văn phòng 3D</a><a class="ghost" href="/engineering">'+ico(1)+'Yêu cầu kỹ thuật</a></nav>'+
-   '<div class="bar"><span class="avatar">'+esc(name.trim().split(/\s+/).pop()[0]?.toUpperCase())+'</span><div><strong>'+esc(name)+'</strong><br><small>Nhân viên</small></div></div>'
+   '<div class="bar"><span class="avatar">'+esc(name.trim().split(/\s+/).pop()[0]?.toUpperCase())+'</span><div><strong>'+esc(name)+'</strong><br><small>Nhân viên '+(globalThis.SangRelease?.label||'')+'</small></div></div>'
  $('#sidebar [aria-current]')?.scrollIntoView({block:'nearest'})
 }
 function summary(rows){
@@ -71,7 +71,7 @@ function sheet({keys,rows,view}){
 function render(data){
  const {scope,view,at,rows}=data
  document.body.classList.toggle('tiny',scope==='tiny')
- document.title=labels[view]+' · '+spaces[scope]+' · SANG LAB OS'
+ document.title=labels[view]+' · '+spaces[scope]+' · SANG LAB OS '+(globalThis.SangRelease?.label||'')
  menu(data)
  const overview=['home','dashboard','assistant'].includes(view)
  $('#view').innerHTML='<div class="row"><div><small>'+spaces[scope]+' · Chỉ xem</small><h1>'+esc(labels[view])+'</h1></div>'+

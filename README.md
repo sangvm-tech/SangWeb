@@ -7,6 +7,11 @@ Mã nguồn web và ứng dụng web cài trên điện thoại (PWA) cho Agency
 - Bảng giao việc, tài khoản nhân viên và quyền xem theo nhóm hoặc mục con trên từng không gian.
 - Văn phòng 3D, phòng họp, chat, quản lý dự án và yêu cầu kỹ thuật.
 - Trang cài tại `/app`, hướng dẫn riêng tại `/app?os=ios` và `/app?os=android`. Web và PWA dùng chung máy chủ và cùng bản phát hành.
+- Từ v23, web và PWA hiển thị số phiên bản từ máy chủ. Khi có bản mới, ứng dụng đang mở có thể tự tải lại lúc rảnh hoặc chờ người dùng lưu công việc.
+
+## Tải mã theo phiên bản
+
+Trên GitHub, mở **Tags** và chọn thẻ tương ứng, chẳng hạn `v23`. Mỗi thẻ trỏ đến mã nguồn đã lọc của một bản phát hành. Tải gói ZIP ở thẻ để lấy đúng bản đó. Kho mã dùng cấu hình mẫu, vì vậy mã nhận diện bản dựng cục bộ có thể khác bản đang chạy.
 
 ## Kiểm thử
 

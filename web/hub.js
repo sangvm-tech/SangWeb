@@ -178,7 +178,7 @@ function nav() {
     )
     .join(
       '',
-    )}${S.role === 'ceo' ? mapLink(tiny ? 21 : '') : ''}${S.role === 'ceo' && !demo ? '<a class="ghost" href="/office?archive=1">Hồ sơ cũ · v15</a>' : ''}${S.hosted?'<a class="ghost teamNav installLink" href="/app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>Cài app điện thoại</a>':''}</nav><div>${bar('<span class="avatar">' + esc(S.settings.ceo.slice(-4, -3).toUpperCase()) + '</span>', `<div><strong>${esc(S.viewer?.name||S.settings.ceo)}</strong><br><small>${S.viewer?.local?'Quản trị viên':esc(S.role.toUpperCase())} · Cloud v17</small></div>`)}${btn('Đăng xuất', 'logout', 'ghost small')}</div>`
+    )}${S.role === 'ceo' ? mapLink(tiny ? 21 : '') : ''}${S.role === 'ceo' && !demo ? '<a class="ghost" href="/office?archive=1">Hồ sơ cũ · v15</a>' : ''}${S.hosted?'<a class="ghost teamNav installLink" href="/app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>Cài app điện thoại</a>':''}</nav><div>${bar('<span class="avatar">' + esc(S.settings.ceo.slice(-4, -3).toUpperCase()) + '</span>', `<div><strong>${esc(S.viewer?.name||S.settings.ceo)}</strong><br><small>${S.viewer?.local?'Quản trị viên':esc(S.role.toUpperCase())} · Cloud ${globalThis.SangRelease?.label || ''}</small></div>`)}${btn('Đăng xuất', 'logout', 'ghost small')}</div>`
   left.querySelector('nav').scrollTop = scroll
   $('#top').innerHTML =
     `<button id="menu" aria-label="Mở menu" data-do="menu">☰</button><select aria-label="Dự án đang xem" id="project">${opts(names('projects'), project, 'Mọi dự án')}</select><div class="bar"><small class="clock">${date(S.at)}</small>${S.hosted&&!demo?'<span class="pill '+(S.hosted.online?'ok':'warn')+'">'+(S.hosted.online?'Live':'Bản lưu')+'</span>':''}${btn(demo ? 'DEMO · Thoát' : 'Thử nghiệm', 'demo', demo ? 'active' : 'ghost')}${btn('Duyệt · ' + (pending().length + requests().length), 'go/approve', 'active')}${btn('↻', 'refresh', 'ghost')}</div>`
@@ -227,7 +227,7 @@ const mode = [
 function home() {
   const active = S.projects.filter((p) => p.state === 'active'),
     waiting = S.tasks.filter((t) => ['BLOCKED', 'WAITING_INPUT', 'FAILED'].includes(t.status))
-  return `<section class="box hero"><div class="row"><div class="eyebrow">SANG LAB OS v17 · ${new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })}</div><div class="bar">${jump('Khu tự trị', 'officeLive')}${mapLink()}</div></div><h1>Chào ${esc(S.settings.ceo.split(' ').at(-1))}, hôm nay mình làm gì?</h1><p>Giao mục tiêu cho quản lý dự án. Bạn có thể bổ sung ngân sách, tài liệu và mốc duyệt trước khi chạy.</p><form id="quick"><textarea name="brief" aria-label="Yêu cầu cho giám đốc" required maxlength="8000" placeholder="Ví dụ, chuẩn bị nội dung ra mắt bộ móc khóa in 3D trên Facebook…"></textarea>${row(`<select name="template" aria-label="Chọn mẫu">${opts(templates(), '', 'Tự chọn quy trình')}</select>`, btn('Chi tiết', 'brief', 'ghost') + '<button class="primary">Giao dự án →</button>')}</form></section>
+  return `<section class="box hero"><div class="row"><div class="eyebrow">SANG LAB OS ${globalThis.SangRelease?.label || ''} · ${new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })}</div><div class="bar">${jump('Khu tự trị', 'officeLive')}${mapLink()}</div></div><h1>Chào ${esc(S.settings.ceo.split(' ').at(-1))}, hôm nay mình làm gì?</h1><p>Giao mục tiêu cho quản lý dự án. Bạn có thể bổ sung ngân sách, tài liệu và mốc duyệt trước khi chạy.</p><form id="quick"><textarea name="brief" aria-label="Yêu cầu cho giám đốc" required maxlength="8000" placeholder="Ví dụ, chuẩn bị nội dung ra mắt bộ móc khóa in 3D trên Facebook…"></textarea>${row(`<select name="template" aria-label="Chọn mẫu">${opts(templates(), '', 'Tự chọn quy trình')}</select>`, btn('Chi tiết', 'brief', 'ghost') + '<button class="primary">Giao dự án →</button>')}</form></section>
  <div class="stats">${metric('Dự án đang chạy', active.length, S.projects.length + ' dự án trong sổ', 'go/projects') + metric('Đang xử lý', S.tasks.filter((t) => ['IN_PROGRESS', 'REVISING'].includes(t.status)).length, S.tasks.filter((t) => t.status === 'READY').length + ' việc sẵn sàng', 'go/tasks') + metric('Cần bạn duyệt', pending().length + requests().length, 'Công việc và đề nghị', 'go/approve') + metric('Cần hỗ trợ', waiting.length, 'Thiếu đầu vào hoặc gặp lỗi', 'attention')}</div>
  <div class="two">${box('Dự án gần đây', S.projects.length ? projectRows(S.projects.slice(-5).reverse()) : previousWork(false) || empty('Chưa có dự án'), jump('Xem hết', 'projects')) + box('Việc cần chú ý', taskRows([...pending(), ...waiting].slice(0, 6)), jump('Mở danh sách', 'tasks'))}</div>
  ${departmentStats()}${box('Nhân sự & công cụ', '<p>' + (people().length+(B.engineering?45:0)) + ' hồ sơ AI thuộc ' + B.departments.length + ' phòng ban. Mỗi tiến trình chạy độc lập với trình duyệt.</p>' + bar(...['agency', 'media'].map((k) => tag(k + ' · ' + (S.workers.some((w) => w.channel === k && Date.now() / 1000 - w.seen < 90) ? 'vừa hoạt động' : 'chưa có tín hiệu')))), jump('Xem nhân sự', 'agents') + jump('Kiểm tra kết nối', 'integrations'))}`
@@ -626,7 +626,7 @@ function render() {
     case 'projects':
       html =
         title('Dự án', btn('＋ Dự án mới', 'brief', 'primary')) +
-        box('Dự án v17', projectRows(S.projects.slice().reverse())) +
+        box('Dự án hiện tại', projectRows(S.projects.slice().reverse())) +
         previousWork(true)
       break
     case 'tasks':
@@ -690,13 +690,15 @@ function render() {
   const cloudBar = offline
     ? box(
         'Đang xem bản đã lưu',
-        '<p>Máy xử lý v17 đang nghỉ. Dữ liệu được lưu đến ' +
+        '<p>Máy xử lý đang nghỉ. Dữ liệu được lưu đến ' +
           date(S.at) +
           '. Các thay đổi mới chưa thể gửi.</p>',
         link('/office?archive=1', 'Hồ sơ cũ') + btn('Kiểm tra lại', 'refresh'),
       )
     : ''
-  const changed = S.hosted && S.hosted.release !== document.documentElement.dataset.release
+  const newer = S.hosted?.release && S.hosted.release !== document.documentElement.dataset.release
+  if(newer)globalThis.SangRelease?.check()
+  const changed = newer && !globalThis.SangRelease
   view.innerHTML =
     cloudBar +
     (changed ? row(tag('Đã có bản cập nhật'), btn('Tải lại', 'refreshApp')) : '') +
@@ -2339,7 +2341,7 @@ function previousWork(full) {
           '/' +
           (p.tasks || []).length +
           ' việc</small></div>',
-        btn('Tiếp tục trong v17', 'continueOld/' + i, 'small'),
+        btn('Tiếp tục dự án', 'continueOld/' + i, 'small'),
       ),
     )
     .join('')
